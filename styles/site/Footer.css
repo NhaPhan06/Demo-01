@@ -1,0 +1,9 @@
+.site-footer { background: #181818; color: #f7f6f2; padding: clamp(64px, 7vw, 110px) clamp(20px, 5vw, 88px) 0; overflow: hidden; }
+.site-footer-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px; margin-bottom: clamp(56px, 7vw, 110px); }
+.site-footer h2 { color: #f7f6f2; font-size: 26px; font-weight: 500; margin: 0 0 12px; }
+.site-footer address { font-style: normal; margin: 0; }
+.site-footer :is(a, span) { display: block; width: fit-content; color: #c9c4ba; line-height: 1.9; }
+.site-footer a:hover { color: #fff; }
+.site-footer iframe { width: 100%; border: 0; }
+.site-footer svg { display: block; width: 100%; }
+.site-footer text { font: 500 164px var(--serif), serif; fill: #f7f6f2; }

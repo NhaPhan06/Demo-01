@@ -1,0 +1,59 @@
+.project {
+    .content-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 5px;
+    }
+
+    .project-type {
+        margin-top: 50px;
+    }
+
+    .list-box {
+        display: flex;
+        /* Ensure the icon and title are in a row */
+        align-items: center;
+        /* Center align items vertically */
+        transition: background-color 1s ease;
+        /* Change duration to 0.5s for a slower background transition */
+        padding: 10px;
+        flex-direction: column;
+    }
+
+    .list-icon {
+        align-items: center;
+        /* Add some space between the icon and title */
+        transition: transform 1s ease;
+        /* Change duration to 0.5s for a slower icon transition */
+
+    }
+
+    .list-icon i {
+        margin: 0;
+    }
+
+    .content {
+        margin-top: 16px;
+    }
+
+    .list-title {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .list-body {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.5s ease, opacity 0.5s ease;
+
+    }
+
+    .list-box:hover .list-body {
+        max-height: 100px;
+        text-align: justify;
+        opacity: 1;
+    }
+}

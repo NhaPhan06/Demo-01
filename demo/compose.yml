@@ -1,0 +1,7 @@
+name: lar-web-demo
+services:
+  web:
+    build: { context: .., dockerfile: demo/Dockerfile }
+    container_name: lar-web-demo
+    ports: ["127.0.0.1:8091:3000"]
+    restart: unless-stopped

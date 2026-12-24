@@ -1,0 +1,67 @@
+.post-list {
+    width: 100%;
+
+    .latest-news {
+        width: 100%;
+        /* margin: 4% 0; */
+        justify-items: center;
+    }
+
+    .news-container {
+        width: 100%;
+        margin: 0 -15px;
+    }
+
+    .group-news {
+        width: 100%;
+        padding-top: 4%;
+    }
+
+    .single-latest-news {
+        border-radius: 0px;
+        height: 90%;
+    }
+
+    .single-latest-news h3 {
+        width: 100%; /* Changed from max-content */
+        max-width: 100%; /* Changed from 420px */
+        height: auto; /* Changed from max-content */
+        word-wrap: break-word; /* Added to handle long words */
+    }
+
+    .news-text-box {
+        height: fit-content;
+        overflow: hidden;
+        position: relative;
+        justify-items: center;
+        width: 100%; /* Added to ensure container takes full width */
+    }
+
+    .news-text-box h3 {
+        height: auto; /* Changed from 52px fixed height */
+        width: 100%; /* Changed from 370px fixed width */
+        min-height: 52px; /* Added to maintain minimum height */
+        overflow: hidden; /* Added to prevent overflow */
+    }
+
+    .excerpt {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        line-clamp: 5;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 768px) {
+        .news-text-box h3 {
+          font-size: 14px; 
+          line-height: 1.4em;
+          padding: 0 5px; /* Added padding for better spacing */
+        }
+        
+        .single-latest-news h3 {
+          max-width: 100%; /* Ensure full width on mobile */
+        }
+    }
+}

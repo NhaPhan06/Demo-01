@@ -1,0 +1,60 @@
+.ab-intro { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+.ab-intro .hx-lines { max-width: 70vw; font-size: clamp(38px, 5vw, 76px); }
+/* large picture left, small one overlapping its lower right corner */
+.ab-collage { position: relative; margin-top: clamp(56px, 8vw, 120px); padding-bottom: 9vw; }
+.ab-collage img { display: block; object-fit: cover; }
+.ab-collage img:first-child { width: 66%; aspect-ratio: 4 / 3; }
+.ab-collage img:last-child { position: absolute; right: 6%; bottom: 0; width: 34%; aspect-ratio: 4 / 5; border: 14px solid var(--ivory); }
+.ab-text { max-width: 46ch; margin: clamp(64px, 9vw, 140px) 0 0; }
+.ab .ab-text p { font-size: 20px; color: var(--ink); }
+
+.ab-values { list-style: none; margin: clamp(64px, 8vw, 120px) var(--pad); padding: 0; border-bottom: 1px solid var(--line); }
+.ab-values li { border-top: 1px solid var(--line); }
+.ab-values h3 { margin: 0; }
+.ab-values button { width: 100%; display: flex; align-items: baseline; gap: 32px; text-align: left; background: none; border: 0; padding: 28px 0; color: var(--muted); font: 500 clamp(30px, 3.6vw, 54px) / 1.15 var(--serif), serif !important; letter-spacing: -0.02em; transition: color 0.3s; }
+.ab-values small { font: 400 15px/1 var(--sans), sans-serif; letter-spacing: 0; color: var(--accent); }
+.ab-values .on button { color: var(--ink); }
+.ab-values li > div { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+.ab-values li.on > div { grid-template-rows: 1fr; }
+.ab-values li p { overflow: hidden; margin-left: 50px; visibility: hidden; opacity: 0; transition: visibility 0.5s, opacity 0.5s; }
+.ab-values li.on p { visibility: visible; opacity: 1; }
+.ab-values li p::after { content: ""; display: block; height: 32px; }
+
+/* Founder: portrait against quote, then the story offset to the right */
+.fd { padding: clamp(56px, 6vw, 96px) var(--pad) 0; }
+.fd-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+.fd-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--ink); }
+.fd-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; filter: grayscale(1) contrast(1.08); }
+.fd-curtain { position: absolute; inset: -1px; background: var(--ivory); }
+.fd figure { margin: 0; }
+.fd blockquote { margin: 0; }
+.fd .hx-lines { font-size: clamp(32px, 2.95vw, 42px); line-height: 1.25; letter-spacing: -0.01em; }
+.fd-sign { display: block; width: min(300px, 78%); height: auto; margin: clamp(36px, 4vw, 60px) 0 14px; overflow: visible; color: var(--ink); }
+.fd figcaption { font-size: 16px; }
+.fd figcaption b { font-weight: 600; color: var(--ink); }
+.fd-story { display: grid; grid-template-columns: 5fr 7fr; gap: 48px clamp(40px, 7vw, 120px); margin-top: clamp(80px, 10vw, 160px); }
+.fd-story > div { grid-column: 2; max-width: 62ch; }
+.fd-story p { white-space: pre-line; font-size: 18px; line-height: 1.75; color: var(--ink); }
+.fd-story dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 24px 0 0; border-top: 1px solid var(--line); }
+.fd-story dl div { display: flex; flex-direction: column-reverse; padding: 28px 24px 0 0; }
+.fd-story dt { font-weight: 400; }
+.fd-story dd { margin: 0; font: 500 clamp(52px, 5.4vw, 84px) / 1.1 var(--serif), serif; color: var(--accent); font-variant-numeric: lining-nums; }
+@media (max-width: 800px) {
+  .fd-top, .fd-story { grid-template-columns: 1fr; }
+  .fd-story > div { grid-column: 1; }
+}
+
+.ab-people { background: var(--stone); padding: clamp(72px, 8vw, 130px) var(--pad); }
+.ab-people > div:last-child { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px; margin-top: 48px; }
+.ab-people figure { margin: 0; }
+.ab-people img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: var(--line); }
+.ab-people h3 { font-size: 30px; font-weight: 600; margin: 18px 0 2px; }
+
+@media (max-width: 800px) {
+  .ab-intro .hx-lines { max-width: none; }
+  .ab-collage { padding-bottom: 130px; }
+  .ab-collage img:first-child { width: 92%; }
+  .ab-collage img:last-child { width: 54%; right: 0; border-width: 8px; }
+  .ab-values button { gap: 16px; }
+  .ab-values li p { margin-left: 34px; }
+}

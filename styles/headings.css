@@ -1,0 +1,27 @@
+/* Detail pages: the post title is the page <h1> (SEO) but keeps the exact look of the
+   original section heading, which was an <h3> styled by main.css/index.css tag selectors. */
+.section-title h1.h3 {
+  font-family: "UTM", sans-serif !important;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 2.25rem;
+  color: #1a1a1a;
+  position: relative;
+  padding-bottom: 15px;
+  margin: 0 0 1.25rem 0;
+}
+.section-title h1.h3:after {
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 50px;
+  height: 2px;
+  margin: 0 auto;
+}
+@media only screen and (max-width: 767px) {
+  .section-title h1.h3 { font-size: 25px; }
+}
+/* Same for titles that were <h2> (project detail): the index.css h2 weight plus ProjectDetail.css rules. */
+.section-title h1.h2 { font-weight: 600; margin: 0 0 1.25rem 0; }

@@ -1,0 +1,46 @@
+/* The workshop page is the dark one: charcoal and cream against the ivory rest of the site. */
+.pd { --night: #1a1918; --cream: #f5f2eb; --dim: #b3ada2; --gold: #c3a274; background: var(--night); color: var(--dim); }
+.pd :is(h2, h3) { color: var(--cream); }
+.pd .background-container { background: var(--night); }
+.pd-intro { padding: clamp(40px, 5vw, 80px) var(--pad) clamp(56px, 7vw, 110px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px clamp(40px, 7vw, 120px); align-items: end; }
+
+.pd-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; padding: 0 var(--pad); }
+.pd-grid figure { position: relative; margin: 0; overflow: hidden; height: clamp(300px, 36vw, 580px); background: center / cover; }
+.pd-grid figure:nth-child(4n + 3) { grid-column: 1; margin-right: 28%; }
+.pd-grid figure:nth-child(4n) { margin-left: -38%; }
+.pd-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.pd-grid figcaption { position: absolute; left: 0; bottom: 0; background: var(--night); color: var(--cream); padding: 12px 20px; font-size: 15px; font-weight: 600; }
+@media (hover: hover) {
+  .pd-grid figcaption { transform: translateY(101%); transition: transform 0.5s var(--ease); }
+  .pd-grid figure:hover figcaption { transform: none; }
+  .pd-grid figure:hover img { transform: scale(1.04); }
+}
+
+.pd-head { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
+.pd-steps { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 110px); padding: 0 0 0 var(--pad); }
+.pd-steps ol { list-style: none; margin: 0; padding: 0; }
+.pd-steps li { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; color: #8d877d; transition: color 0.4s; }
+.pd-steps li h3 { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.12; margin: 12px 0 14px; color: inherit; }
+.pd-steps small { font-size: 15px; }
+.pd-steps li.on { color: var(--dim); }
+.pd-steps li.on h3 { color: var(--cream); }
+.pd-steps li.on small { color: var(--gold); }
+.pd-stage { position: sticky; top: 14vh; height: 72vh; overflow: hidden; }
+.pd-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.8s ease, transform 1.4s var(--ease); }
+.pd-stage img.on { opacity: 1; transform: none; }
+
+.pd-more { padding: 0 var(--pad) clamp(72px, 8vw, 130px); }
+.pd .pd-more a { color: var(--cream); margin: 0; }
+.pd-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; margin: 0; padding: clamp(80px, 10vw, 160px) var(--pad) 56px; }
+.pd-specs div { display: flex; flex-direction: column-reverse; }
+.pd-specs dt { font-weight: 400; }
+.pd-specs dd { margin: 0; color: var(--cream); font: 500 clamp(60px, 8vw, 128px) / 1.1 var(--serif), serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+
+@media (max-width: 800px) {
+  .pd-intro, .pd-grid, .pd-steps { grid-template-columns: 1fr; }
+  .pd-grid figure:nth-child(n) { margin: 0; }
+  .pd-steps { padding: 0; gap: 0; }
+  .pd-stage { order: -1; top: 60px; height: 42vh; margin-top: 32px; z-index: 1; }
+  .pd-steps ol { padding: 0 var(--pad); }
+  .pd-steps li { min-height: 44vh; }
+}

@@ -1,0 +1,53 @@
+/* Every page opens with a dark banner, so the bar starts transparent with white text. */
+.header { position: fixed; inset: 0 0 auto; z-index: 1000; color: #fff; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent); }
+.header .wrapper { display: flex; justify-content: space-between; align-items: center; height: 96px; padding: 0 clamp(20px, 5vw, 88px); transition: height 0.4s var(--ease); }
+.logo-nav { height: 52px; width: auto; object-fit: contain; filter: brightness(0) invert(1); transition: height 0.4s var(--ease); }
+.main-nav > ul { display: flex; align-items: center; gap: 38px; list-style: none; margin: 0; padding: 0; }
+.main-nav a { color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); }
+.main-nav a:hover, .main-nav a.active { color: inherit; text-decoration: none; background-size: 100% 1px; }
+.main-nav address { display: none; }
+@media (min-width: 1001px) {
+  .main-nav > ul > li { position: relative; }
+  .main-nav > ul > li:has(ul) > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .main-nav li ul { position: absolute; top: 100%; left: -24px; min-width: 230px; margin: 0; padding: 14px 24px; list-style: none; background: var(--ivory); color: var(--ink); box-shadow: 0 14px 40px #0000002b; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s, transform 0.35s var(--ease), visibility 0.25s; }
+  /* keeps the pointer inside while it travels from the link to the list */
+  .main-nav li ul::before { content: ""; position: absolute; inset: -18px 0 100%; }
+  .main-nav li:is(:hover, :focus-within) > ul { opacity: 1; visibility: visible; transform: translateY(14px); }
+  .main-nav li ul a { display: block; width: fit-content; margin: 4px 0; font-weight: 400; }
+  .main-nav > ul > li:last-child { margin-left: 14px; }
+  .main-nav > ul > li:last-child a { border: 1px solid currentColor; border-radius: 4px; padding: 11px 24px; background: none; transition: background 0.25s, color 0.25s; }
+  .main-nav > ul > li:last-child a:is(:hover, .active) { background: #fff; border-color: #fff; color: var(--ink); }
+  .sticky-header .main-nav > ul > li:last-child a:is(:hover, .active) { background: var(--ink); border-color: var(--ink); color: #fff; }
+}
+.header a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.header.sticky-header { color: var(--ink); background: rgba(247, 246, 242, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.sticky-header .wrapper { height: 68px; }
+.sticky-header .logo-nav { height: 40px; filter: none; }
+.menu-toggle { display: none; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: inherit; }
+.hamburger { display: grid; gap: 7px; width: 26px; margin: auto; }
+.hamburger::before, .hamburger::after { content: ""; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
+.open .hamburger::before { transform: translateY(4.5px) rotate(45deg); }
+.open .hamburger::after { transform: translateY(-4.5px) rotate(-45deg); }
+/* Phones and tablets: a full-screen sheet with the contact details at its foot */
+@media (max-width: 1000px) {
+  .header .wrapper { height: 72px; }
+  .wrapper > a, .menu-toggle { position: relative; z-index: 1; }
+  .menu-toggle { display: block; }
+  .main-nav { position: absolute; inset: 0 0 auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; overflow-y: auto; overscroll-behavior: contain; background: #181716; color: #f5f2eb; padding: 104px clamp(20px, 5vw, 88px) 32px; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+  .main-nav.active { opacity: 1; visibility: visible; }
+  .main-nav > ul { flex-direction: column; align-items: flex-start; gap: 0; }
+  .main-nav > ul > li { opacity: 0; transform: translateY(24px); }
+  .main-nav.active > ul > li { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.6s var(--ease); transition-delay: calc(0.05s * var(--i, 1)); }
+  .main-nav > ul > li:nth-child(2) { --i: 2; } .main-nav > ul > li:nth-child(3) { --i: 3; } .main-nav > ul > li:nth-child(4) { --i: 4; } .main-nav > ul > li:nth-child(5) { --i: 5; } .main-nav > ul > li:nth-child(6) { --i: 6; }
+  .main-nav > ul > li > a { display: inline-block; padding: 7px 0; font: 500 clamp(34px, 5.6dvh, 46px) / 1.15 var(--serif), serif; }
+  .main-nav li ul { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin: 0 0 8px; padding: 0; }
+  .main-nav li ul a { display: block; padding: 9px 0; font-weight: 400; color: #c9c4ba; }
+  .main-nav address { display: block; margin: 0; padding-top: 22px; border-top: 1px solid #f5f2eb33; font-style: normal; }
+  .main-nav address > a { display: inline-block; font-size: 24px; }
+  .main-nav address p { margin: 8px 0 0; font-size: 15px; color: #c9c4ba; }
+  .main-nav address b { margin-right: 10px; font-weight: 600; color: #f5f2eb; }
+  .header.menu-open { z-index: 1100; color: #f5f2eb; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .menu-open .logo-nav { filter: brightness(0) invert(1); }
+  html:has(.menu-open) { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .main-nav, .main-nav * { transition: none !important; } }

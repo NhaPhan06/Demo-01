@@ -1,0 +1,59 @@
+/* Older Safari ignores `justify-self` / `justify-items` in normal block layout (Chrome supports them),
+   so blocks that Chrome centers sat on the left in Safari. These rules give every browser the same
+   result with standard CSS: a centered child = auto side margins, auto width shrinks to its content. */
+
+/* Elements that center themselves. */
+.justify-self-center,
+.home .section-description,
+.production .products-container {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+:where(.home .section-description) { width: fit-content; }
+
+/* Children of containers that center their children. Width uses :where() (zero specificity) so any
+   explicit width still wins, exactly like Chrome only shrinks auto-width children. Bootstrap .row
+   keeps its negative gutters. */
+:where(
+  .justify-items-center,
+  .post-list .latest-news,
+  .post-list .news-text-box,
+  .about .about-text,
+  .about .description,
+  .about .description-body,
+  .about .service-background,
+  .production .products-container
+) > :where(:not(.row)) {
+  width: fit-content;
+}
+:is(
+  .justify-items-center,
+  .post-list .latest-news,
+  .post-list .news-text-box,
+  .about .about-text,
+  .about .description,
+  .about .description-body,
+  .about .service-background,
+  .production .products-container
+) > :not(.row) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* main.css sets `html, body { height: 100% }` and `body { overflow-x: hidden }`: that turns <body> into its
+   own 100%-tall scroll box inside the page → two vertical scrollbars, and window.scrollY stays 0 (so the
+   sticky header and scroll effects never see the scroll). Let body grow with its content instead;
+   horizontal overflow is still clipped. */
+body {
+  height: auto;
+  min-height: 100%;
+}
+
+/* overflow-x: hidden on html + body makes <body> a scroll container, which breaks position: sticky
+   (e.g. the admin sidebar scrolled away). `clip` cuts horizontal overflow the same way without that. */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}

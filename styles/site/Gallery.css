@@ -1,0 +1,30 @@
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; max-width: 1400px; margin: 0 auto; padding: 20px clamp(20px, 5vw, 88px) 90px; }
+.gl-grid button { display: block; padding: 0; border: 0; background: var(--stone); overflow: hidden; cursor: zoom-in; }
+.gl-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.7s var(--ease); }
+.gl-grid button:hover img { transform: scale(1.04); }
+.gl-grid button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.gl-viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #181716; color: #f5f2eb; }
+.gl-viewer[open] { display: grid; grid-template-rows: 72px minmax(0, 1fr) auto; animation: gl-in 0.3s ease; }
+@keyframes gl-in { from { opacity: 0; } }
+html:has(.gl-viewer[open]) { overflow: hidden; }
+.gl-viewer > p { color: inherit; align-self: center; margin: 0 24px; font-variant-numeric: tabular-nums; }
+.gl-stage { grid-row: 2; display: grid; place-items: center; min-height: 0; padding: 0 96px; touch-action: pan-y pinch-zoom; }
+/* the whole photo, never cropped or stretched */
+.gl-stage img { display: block; max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; animation: gl-in 0.35s ease; user-select: none; }
+.gl-viewer button { border: 0; background: none; color: inherit; }
+.gl-viewer button:focus-visible { outline: 2px solid #f5f2eb; outline-offset: 2px; }
+.gl-close, .gl-prev, .gl-next { position: absolute; width: 56px; height: 56px; padding: 0; font-size: 40px; line-height: 1; opacity: 0.8; transition: opacity 0.2s; }
+.gl-close { top: 8px; right: 16px; }
+.gl-prev { left: 20px; top: calc(50% - 28px); }
+.gl-next { right: 20px; top: calc(50% - 28px); }
+.gl-viewer button:hover { opacity: 1; }
+.gl-thumbs { grid-row: 3; display: flex; gap: 10px; overflow-x: auto; width: fit-content; max-width: 100%; margin: 0 auto; padding: 18px 20px 20px; }
+.gl-thumbs button { flex: none; padding: 0; opacity: 0.5; transition: opacity 0.2s; }
+.gl-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 5px 0 -2px var(--accent); }
+.gl-thumbs img { display: block; width: 84px; height: 58px; object-fit: cover; }
+@media (max-width: 700px) {
+  .gl-stage { padding: 0; }
+  .gl-prev, .gl-next { display: none; }
+  .gl-thumbs img { width: 64px; height: 46px; }
+}

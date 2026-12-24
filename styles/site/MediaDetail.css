@@ -1,0 +1,260 @@
+.media-detail {
+
+    /* .background-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+    } */
+
+    .background-slide {
+        width: 100vw;
+        height: 100vh;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .background-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .background-controls {
+        background-color: rgba(59, 54, 54, 0.693);
+        position: absolute;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 20px;
+        z-index: 10;
+        align-items: flex-end;
+        box-sizing: border-box;
+        bottom: 20px;
+        left: 0;
+        align-items: center;
+    }
+
+    .pagename {
+        padding: 20px 20px 20px 40px;
+        color: #fff;
+        font-size: xx-large;
+    }
+
+    .content-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 5px;
+    }
+
+    .manufacture-type {
+        margin-top: 50px;
+    }
+
+    .list-box {
+        display: flex;
+        /* Ensure the icon and title are in a row */
+        align-items: center;
+        /* Center align items vertically */
+        transition: background-color 1s ease;
+        /* Change duration to 0.5s for a slower background transition */
+        padding: 10px;
+        flex-direction: column;
+    }
+
+    .list-icon {
+        align-items: center;
+        /* Add some space between the icon and title */
+        transition: transform 1s ease;
+        /* Change duration to 0.5s for a slower icon transition */
+
+    }
+
+    .list-icon i {
+        margin: 0;
+    }
+
+    .content {
+        margin-top: 16px;
+    }
+
+    .list-title {
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .list-body {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.5s ease, opacity 0.5s ease;
+
+    }
+
+    .list-box:hover .list-body {
+        max-height: 100px;
+        text-align: justify;
+        opacity: 1;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-top: 80px;
+        margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+        font-size: 40px;
+        font-weight: bold;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title h2:after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 4px;
+        background: linear-gradient(to right, #8c6d46, #8c6d46);
+        margin: 15px auto;
+        border-radius: 2px;
+    }
+
+
+    .description {
+        text-align: justify;
+    }
+
+    .quill-description p {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 10px;
+    }
+
+
+    .project-list {
+        padding: 20px 150px 20px 150px;
+        columns: 3 300px;
+        column-gap: 20px;
+    }
+
+    .project-item {
+        position: relative;
+        width: 100%;
+        display: inline-block;
+        margin-bottom: 20px;
+        break-inside: avoid;
+        overflow: hidden;
+    }
+
+    .project-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+
+    .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .project-overlay h3 {
+        color: white;
+        font-size: 1.5rem;
+        text-align: center;
+        padding: 20px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .project-item:hover .project-overlay {
+        opacity: 1;
+    }
+
+    .project-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .container {
+        background-color: #e4e4e4;
+        padding: 20px;
+        margin-bottom: 40px;
+    }
+
+
+    @media screen and (max-width: 768px) {
+
+        /* Hero area adjustments */
+        .hero-area {
+            height: 50vh;
+            /* Reduce height on mobile */
+        }
+
+        .hero-text h1 {
+            font-size: 24px;
+            /* Smaller font size for mobile */
+        }
+
+        /* Section title adjustments */
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+        }
+
+        /* Description adjustments */
+        .description {
+            padding: 0 20px;
+        }
+
+        .quill-description p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Project list adjustments */
+        .project-list {
+            padding: 20px;
+            columns: 1;
+            /* Single column on mobile */
+            column-gap: 15px;
+        }
+
+        .project-item {
+            margin-bottom: 15px;
+        }
+
+        /* Overlay adjustments */
+        .project-overlay h3 {
+            font-size: 1.2rem;
+            padding: 10px;
+        }
+    }
+
+    /* Additional breakpoint for tablets */
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+        .project-list {
+            padding: 20px 50px;
+            columns: 2;
+            /* Two columns for tablets */
+        }
+
+        .hero-area {
+            height: 70vh;
+        }
+    }
+
+}

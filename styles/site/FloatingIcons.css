@@ -1,0 +1,49 @@
+@media only screen and (max-width: 1000px) {
+  .icon-box {
+    padding-left: 55px;
+    padding-right: 20px;
+
+  }
+}
+
+.floating-icons {
+  position: fixed;
+  /* Cố định vị trí trên màn hình */
+  bottom: 2vh;
+  /* Khoảng cách từ dưới lên */
+  left: 30px;
+  /* Khoảng cách từ bên phải */
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  /* Khoảng cách giữa các biểu tượng */
+  z-index: 1000;
+  /* Đảm bảo hiển thị trên tất cả các phần tử khác */
+}
+
+.floating-icons .icon {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icon {
+  animation: pulse-rotate 2s infinite;
+}
+
+/* Hiệu ứng tăng kích thước và xoay */
+@keyframes pulse-rotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(15deg);
+  }
+  60% {
+    transform: rotate(-15deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+}

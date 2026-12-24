@@ -1,0 +1,28 @@
+/* Look of the redesign: loaded last, so it settles fonts and base colours over the legacy CSS. */
+:root { --ivory: #f7f6f2; --stone: #efece6; --line: #dcd8d0; --ink: #181818; --muted: #6e6a63; --accent: #8c6d46; --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+body, p, .description, button, input, textarea { font-family: var(--sans), sans-serif !important; }
+body { background: var(--ivory); color: var(--muted); font-size: 16px; line-height: 1.6; }
+h1, h2, h3, h4, .section-title h1.h3 { font-family: var(--serif), serif !important; color: var(--ink); }
+.background-container { background: var(--ink); margin: 0; width: 100%; height: 44vh; padding-top: 80px; }
+.background-container :is(h1, .h1) { color: #fff; font-family: var(--serif), serif !important; font-weight: 500; font-size: clamp(40px, 5vw, 72px); margin: 0; text-transform: none; }
+
+.section-title :is(h1, .h1, .h2, .h3) { color: var(--ink) !important; }
+body .contact .content-wrapper { background: var(--stone); }
+body .floating-icons { left: auto; right: 12px; bottom: 90px; flex-direction: column; }
+.project-list { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; max-width: 1400px; margin-inline: auto; }
+.project-list > * { width: 100%; margin: 0; }
+.project-list img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Page change: the old page fades into a neutral sheet, then the new one rises. The group holds its old
+   scroll position (step-end) until the old page is gone, otherwise it visibly jumps to the top. */
+.header { view-transition-name: site-header; }
+::view-transition { background: var(--stone); }
+::view-transition-old(site-header) { display: none; }
+::view-transition-group(.page) { animation-duration: 0.35s; animation-timing-function: step-end; }
+::view-transition-old(.page) { animation: page-out 0.35s ease-in both; height: auto; }
+::view-transition-new(.page) { animation: page-in 0.6s 0.35s var(--ease) both; height: auto; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(70px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
