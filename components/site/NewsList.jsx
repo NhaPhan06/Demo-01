@@ -3,7 +3,7 @@ import { useState } from "react";
 import PostList from "./PostList";
 import { api } from "@/lib/clientApi";
 
-// First page is server-rendered. "More News" is a real link to ?trang=N (crawlable);
+// First page is server-rendered. "Xem thêm" is a real link to ?trang=N (crawlable);
 // with JS it appends the next page in place, like the original button.
 export default function NewsList({ initial, pageSize }) {
   const [posts, setPosts] = useState(initial.items);
@@ -29,7 +29,7 @@ export default function NewsList({ initial, pageSize }) {
       {hasMore && (
         <div className="col-lg-12 text-center" style={{ marginBottom: 50 }}>
           <a href={`/tin-tuc?trang=${page + 1}`} className="button" onClick={loadMore} aria-disabled={loading}>
-            More News
+            Xem thêm
           </a>
         </div>
       )}

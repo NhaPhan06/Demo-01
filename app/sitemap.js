@@ -13,7 +13,7 @@ export default async function sitemap() {
     ["/san-pham", 0.8, "weekly"],
     ...products.items.map((p) => [`/san-pham/${p.slug}`, 0.7, "monthly"]),
     ["/gioi-thieu", 0.7, "monthly"],
-    ["/san-xuat", 0.7, "monthly"],
+    ["/nha-may", 0.7, "monthly"],
     ["/tin-tuc", 0.8, "daily"],
     ["/lien-he", 0.6, "yearly"],
   ].map(([path, priority, changeFrequency]) => ({ url: url(path), priority, changeFrequency }));

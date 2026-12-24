@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, MotionConfig, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import CountUp from "react-countup";
+import { animate, motion, MotionConfig, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import "@/styles/site/HomeNew.css";
 import PostList from "./PostList";
 import ViewCursor from "./ViewCursor";
@@ -41,27 +40,39 @@ function Hero({ content }) {
       </div>
       <a className="hx-down" href="#ve-chung-toi">Cuộn xuống<i aria-hidden="true" /></a>
       {slides.length > 1 && (
-        <button type="button" className="hx-pause" onClick={() => setPaused(!paused)}>{paused ? "Chạy ảnh" : "Dừng ảnh"}</button>
+        // Moving pictures need a way to stop (WCAG 2.2.2); the counter doubles as that switch.
+        <button type="button" className="hx-count" onClick={() => setPaused(!paused)} aria-label={paused ? "Chạy ảnh" : "Dừng ảnh"} title={paused ? "Chạy ảnh" : "Dừng ảnh"}>{two(active + 1)} / {two(slides.length)}</button>
       )}
-      {slides.length > 1 && <p className="hx-count" aria-hidden="true">{two(active + 1)} / {two(slides.length)}</p>}
     </section>
   );
 }
 
-// Desktop: a list of names over one full-size picture. Phones: each row carries its own picture (CSS).
+// The real figure is in the HTML; it counts up once when scrolled to.
+function Count({ value }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, { once: true });
+  const still = useReducedMotion();
+  const end = Number(value) || 0;
+  const text = (v) => `${Math.round(v).toLocaleString("vi-VN")}+`;
+  useEffect(() => {
+    if (!seen || still) return;
+    const run = animate(0, end, { duration: 2, ease: "easeOut", onUpdate: (v) => { ref.current.textContent = text(v); } });
+    return () => run.stop();
+  }, [seen, still, end]);
+  return <dd ref={ref}>{text(end)}</dd>;
+}
+
+// Desktop: the active row's picture fills the section. Phones: each row carries its own picture (CSS).
 function Services({ cards }) {
   const [active, setActive] = useState(0);
   return (
     <section className="hx-services" aria-label="Lĩnh vực">
-      {cards.map((c, i) => (
-        <img key={i} {...imgProps(safeUrl(c.image), { width: 1920, sizes: "100vw" })} alt="" className={`hx-services-bg ${i === active ? "on" : ""}`} loading="lazy" />
-      ))}
       <ul>
         {cards.map((c, i) => (
           <li key={i} className={i === active ? "on" : ""}>
             <Link href={safeUrl(c.link) || "/"} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
-              <img {...imgProps(safeUrl(c.image), { width: 800, sizes: "100vw" })} alt="" loading="lazy" />
-              <small>{two(i + 1)}</small><span>{c.title}</span>
+              <img {...imgProps(safeUrl(c.image), { width: 1920, sizes: "100vw" })} alt="" loading="lazy" />
+              <small>{two(i + 1)}</small> <span>{c.title}</span>
             </Link>
           </li>
         ))}
@@ -79,7 +90,7 @@ function Project({ project }) {
     <Link href={`/du-an/${project.slug}`} className="hx-project" ref={ref} data-view>
       <span className="hx-project-frame" style={blurBg(project.images)}>
         <motion.span className="hx-project-move" style={{ y }}>
-          <img {...imgProps(project.images || "/assets/img/background/project.jpg", { width: 1200, sizes: "(max-width: 800px) 100vw, 60vw" })} alt="" loading="lazy" />
+          <img {...imgProps(project.images || "/assets/img/background/project.jpg", { width: 1200, sizes: "(max-width: 800px) 100vw, 60vw" })} alt={project.title} loading="lazy" />
         </motion.span>
       </span>
       <h3>{project.title}</h3>
@@ -102,14 +113,14 @@ function Process({ title, steps }) {
           <img key={i} {...imgProps(safeUrl(s.image), { width: 1920, sizes: "100vw" })} alt="" className={i === active ? "on" : ""} loading="lazy" />
         ))}
       </div>
-      <ol style={{ "--n": steps.length, "--p": (active + 1) / steps.length }}>
+      <ul style={{ "--n": steps.length, "--p": (active + 1) / steps.length }}>
         {steps.map((s, i) => (
           <li key={i} className={i <= active ? "on" : ""} aria-current={i === active ? "step" : undefined}>
-            <button type="button" onClick={() => setActive(i)}><b>{two(i + 1)}</b>{s.title}</button>
+            <button type="button" onClick={() => setActive(i)}><b>{two(i + 1)}</b> {s.title}</button>
             <p>{s.text}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
@@ -131,7 +142,7 @@ export default function HomeView({ content, companyName, projectData, postData }
           {content.stats.map((s, i) => (
             <div key={i}>
               <dt>{s.label}</dt>
-              <dd><CountUp end={Number(s.value) || 0} duration={2} separator="." enableScrollSpy scrollSpyOnce />+</dd>
+              <Count value={s.value} />
             </div>
           ))}
         </dl>

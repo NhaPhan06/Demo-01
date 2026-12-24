@@ -18,7 +18,7 @@ export default function Hotspots({ images, spots, products }) {
       <h2>Nội thất trong công trình</h2>
       {images.filter((src) => pins.some((s) => s.image === src)).map((src) => (
         <div className="hs-photo" key={src}>
-          <img {...imgProps(safeUrl(src), { width: 1920, sizes: "100vw" })} alt="" loading="lazy" onClick={() => setOpen(null)} />
+          <img {...imgProps(safeUrl(src), { width: 1920, sizes: "100vw" })} alt="Nội thất LAR Concept trong công trình" loading="lazy" onClick={() => setOpen(null)} />
           {pins.map((s, i) => s.image === src && (
             <div key={i} className={`hs-pin ${clamp(s.x) > 50 ? "left" : ""} ${clamp(s.y) > 50 ? "up" : ""} ${open === i ? "open" : ""}`} style={{ "--x": `${clamp(s.x)}%`, "--y": `${clamp(s.y)}%` }}>
               <button type="button" aria-label={s.item.name} aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)} />
@@ -32,6 +32,11 @@ export default function Hotspots({ images, spots, products }) {
           ))}
         </div>
       ))}
+      <ul className="hs-list">
+        {[...new Map(pins.map((s) => [s.item.slug, s.item])).values()].map((p) => (
+          <li key={p.slug}><Link href={`/san-pham/${p.slug}`}><b>{p.name}</b> {p.material}</Link></li>
+        ))}
+      </ul>
     </section>
   );
 }

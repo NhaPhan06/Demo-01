@@ -20,7 +20,7 @@ export function Lines({ children, className = "" }) {
   const lines = seen ? lineOf() : [];
   return (
     <h2 ref={ref} className={`hx-lines ${seen ? "on" : ""} ${className}`}>
-      {children.split(/\s+/).flatMap((word, i) => [i ? " " : "", <span key={i}><i style={{ transitionDelay: `${(lines[i] ?? 0) * 0.13}s` }}>{word}</i></span>])}
+      {children.split(/\s+/).flatMap((word, i) => [i ? " " : "", <span key={i}><span style={{ transitionDelay: `${(lines[i] ?? 0) * 0.13}s` }}>{word}</span></span>])}
     </h2>
   );
 }

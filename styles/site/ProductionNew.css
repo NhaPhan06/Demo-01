@@ -18,7 +18,7 @@
 
 .pd-head { padding: clamp(80px, 10vw, 160px) var(--pad) 0; }
 .pd-steps { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 110px); padding: 0 0 0 var(--pad); }
-.pd-steps ol { list-style: none; margin: 0; padding: 0; }
+.pd-steps ul { list-style: none; margin: 0; padding: 0; }
 .pd-steps li { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; color: #8d877d; transition: color 0.4s; }
 .pd-steps li h3 { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.12; margin: 12px 0 14px; color: inherit; }
 .pd-steps small { font-size: 15px; }
@@ -41,6 +41,6 @@
   .pd-grid figure:nth-child(n) { margin: 0; }
   .pd-steps { padding: 0; gap: 0; }
   .pd-stage { order: -1; top: 60px; height: 42vh; margin-top: 32px; z-index: 1; }
-  .pd-steps ol { padding: 0 var(--pad); }
+  .pd-steps ul { padding: 0 var(--pad); }
   .pd-steps li { min-height: 44vh; }
 }

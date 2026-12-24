@@ -14,7 +14,7 @@ export default function ProductView({ product: p, phone }) {
   const options = p.options ?? [];
   const groups = [...new Set(options.map((o) => o.group))];
   const [picked, setPicked] = useState(() => Object.fromEntries(groups.map((g) => [g, options.find((o) => o.group === g)])));
-  const [topic, setTopic] = useState(QUOTE);
+  const [topic, setTopic] = useState(null);
   const drawer = useRef(null);
   const open = (t) => { setTopic(t); drawer.current.showModal(); };
   const choice = groups.length ? groups.map((g) => picked[g].name).join(" & ") : p.material;
@@ -55,7 +55,7 @@ export default function ProductView({ product: p, phone }) {
           {cad ? <a className="hx-link" href={cad} download>Tải file 3D / CAD</a> : <button type="button" className="hx-link" onClick={() => open(CAD)}>{CAD}</button>}
         </div>
       </div>
-      <QuoteDrawer ref={drawer} product={p.name} choice={choice} topic={topic} phone={phone} />
+      <QuoteDrawer ref={drawer} product={p.name} choice={choice} topic={topic} phone={phone} onClose={() => setTopic(null)} />
     </article>
   );
 }

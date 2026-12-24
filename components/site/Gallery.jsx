@@ -5,7 +5,7 @@ import { imgProps } from "@/lib/img";
 
 // Photo grid + full-screen viewer. Native <dialog>: sits above the header, traps focus, closes on Esc.
 export default function Gallery({ images, title }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(null);
   const viewer = useRef(null);
   const startX = useRef(null);
   const go = (step) => setIndex((i) => (i + step + images.length) % images.length);
@@ -27,8 +27,10 @@ export default function Gallery({ images, title }) {
         className="gl-viewer"
         aria-label={`Ảnh ${title}`}
         data-lenis-prevent
+        onClose={() => setIndex(null)}
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}
       >
+        {index !== null && <>
         <p aria-live="polite">{index + 1} / {images.length}</p>
         <button type="button" className="gl-close" aria-label="Đóng" onClick={close}>×</button>
         <div
@@ -56,6 +58,7 @@ export default function Gallery({ images, title }) {
             </div>
           </>
         )}
+        </>}
       </dialog>
     </>
   );

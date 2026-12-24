@@ -48,15 +48,15 @@ export default function ContactForm({ fallbackPhone }) {
       <div className="contact-form">
         <form onSubmit={onSubmit}>
           <div className="form-row">
-            {field("name", "HỌ & TÊN *", { type: "text", placeholder: "Nguyễn Văn A", required: true, autoComplete: "name" })}
-            {field("phone", "SỐ ĐIỆN THOẠI *", { type: "tel", placeholder: "09XXXXXXXX", required: true, pattern: "[0-9+ ]{8,15}", autoComplete: "tel" })}
+            {field("name", "Họ và tên *", { type: "text", placeholder: "Nguyễn Văn A", required: true, autoComplete: "name" })}
+            {field("phone", "Số điện thoại *", { type: "tel", placeholder: "09XXXXXXXX", required: true, pattern: "[0-9+ ]{8,15}", autoComplete: "tel" })}
           </div>
           <div className="form-row">
-            {field("email", "EMAIL *", { type: "email", placeholder: "abc@gmail.com", required: true, autoComplete: "email" })}
-            {field("address", "ĐỊA CHỈ", { type: "text", placeholder: "Địa chỉ nhà / Tòa nhà / Căn hộ...", autoComplete: "street-address" })}
+            {field("email", "Email *", { type: "email", placeholder: "abc@gmail.com", required: true, autoComplete: "email" })}
+            {field("address", "Địa chỉ", { type: "text", placeholder: "Địa chỉ nhà / Tòa nhà / Căn hộ...", autoComplete: "street-address" })}
           </div>
           <div className="form-group full-width">
-            <label htmlFor="contact-message">NỘI DUNG TIN NHẮN</label>
+            <label htmlFor="contact-message">Nội dung tin nhắn</label>
             <textarea id="contact-message" name="message" value={formData.message} onChange={onChange} required maxLength={2000}></textarea>
           </div>
           <button type="submit" className="submit-button" disabled={sending}>Gửi tin nhắn</button>

@@ -4,7 +4,6 @@ import "@/styles/site/Contact.css";
 import { mapsEmbed } from "@/lib/content";
 
 export default function ContactView({ site, content }) {
-  const office = site.offices[0] ?? { address: "", phone: site.phone, email: site.email };
   const map = mapsEmbed(site.mapEmbedUrl);
   return (
     <div className="contact">
@@ -15,10 +14,12 @@ export default function ContactView({ site, content }) {
           <div className="row">
             <div className="col-lg-4">
               <address className="contact-form-wrap" style={{ fontStyle: "normal" }}>
-                <div className="contact-form-box">
-                  <h4><i className="fas fa-map" aria-hidden="true"></i> {office.title || "Văn Phòng"}</h4>
-                  <p style={{ whiteSpace: "pre-line" }}>{office.address || "Đang cập nhật địa chỉ"}</p>
-                </div>
+                {site.offices.filter((o) => o.address).map((o, i) => (
+                  <div className="contact-form-box" key={i}>
+                    <h4><i className="fas fa-map" aria-hidden="true"></i> {o.title}</h4>
+                    <p style={{ whiteSpace: "pre-line" }}>{o.address}</p>
+                  </div>
+                ))}
                 {site.hours && (
                 <div className="contact-form-box">
                   <h4><i className="far fa-clock" aria-hidden="true"></i> Giờ làm việc</h4>

@@ -24,7 +24,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#051922] px-4">
       <form onSubmit={submit} className="w-full max-w-sm bg-white rounded-xl shadow-xl p-8 space-y-4">
-        <img src="/assets/img/logo/lar-nav-color.png" alt="LarConcept" className="h-12 mx-auto" />
+        <img src="/assets/img/logo/lar-nav-color.png" alt="LAR Concept" className="h-12 mx-auto" />
         <h1 className="text-xl font-bold text-center" style={{ fontSize: "1.25rem", margin: 0 }}>Đăng nhập quản trị</h1>
         {error && <p role="alert" className="text-sm text-red-600 bg-red-50 rounded p-2 m-0">{error}</p>}
         <label className="block text-sm font-medium">

@@ -19,10 +19,10 @@ export default function Footer({ site }) {
           <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
-        {site.offices.map((office, i) => (
+        {site.offices.filter((o) => o.address).map((office, i) => (
           <address key={i}>
             <h2>{office.title}</h2>
-            <span>{office.address || "Đang cập nhật địa chỉ"}</span>
+            <span>{office.address}</span>
             {office.phone && office.phone !== site.phone && <a href={`tel:${office.phone.replace(/\s/g, "")}`}>{office.phone}</a>}
             {office.email && office.email !== site.email && <a href={`mailto:${office.email}`}>{office.email}</a>}
           </address>
@@ -36,7 +36,7 @@ export default function Footer({ site }) {
         {map && <iframe src={map} title={`Bản đồ ${site.companyName}`} height="220" allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
       </div>
       {/* textLength makes the name span the full width whatever the font */}
-      <svg viewBox="0 0 1000 128" aria-hidden="true"><text x="0" y="118" textLength="1000" lengthAdjust="spacing">LARCONCEPT</text></svg>
+      <svg viewBox="0 0 1000 128" aria-hidden="true"><text x="0" y="118" textLength="1000" lengthAdjust="spacing">LAR CONCEPT</text></svg>
     </footer>
   );
 }

@@ -93,3 +93,14 @@ html:has(.pr-drawer[open]) { overflow: hidden; }
   .hs-photo:has(.open) { margin-bottom: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { .pr-drawer { transition: none; } }
+
+/* touch screens have no hover, so they skip the second picture (hidden + lazy = not downloaded) */
+@media (hover: none) { .pr-photo img + img { display: none; } }
+.pr-factory { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; padding: clamp(64px, 7vw, 110px) var(--pad); background: #1a1918; }
+.hx .pr-factory h2 { color: #f5f2eb; max-width: 18ch; }
+.pr-factory .hx-link { color: #f5f2eb; }
+
+/* products pinned in a project, also as plain links */
+.hs-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; list-style: none; margin: 0; padding: 0 20px; }
+.hs-list a { color: var(--muted); }
+.hs-list b { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }

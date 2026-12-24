@@ -18,7 +18,7 @@ export default function Sidebar() {
   return (
     <aside className="w-56 shrink-0 bg-[#051922] text-white h-screen sticky top-0 overflow-y-auto p-4 flex flex-col gap-6">
       <Link href="/" target="_blank" className="block">
-        <img src="/assets/img/logo/lar-nav.png" alt="LarConcept" className="h-10" />
+        <img src="/assets/img/logo/lar-nav.png" alt="LAR Concept" className="h-10" />
       </Link>
       <nav className="flex-1 space-y-6" aria-label="Quản trị">
         {sections.map((s) => (

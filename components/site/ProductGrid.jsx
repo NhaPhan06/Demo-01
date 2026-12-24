@@ -20,8 +20,8 @@ export default function ProductGrid({ items }) {
         {items.filter((p) => type === "Tất cả" || p.type === type).map((p) => (
           <Link href={`/san-pham/${p.slug}`} key={p.slug}>
             <span className="pr-photo">
-              <img {...imgProps(safeUrl(p.image), img)} alt="" loading="lazy" />
-              {p.image2 && <img {...imgProps(safeUrl(p.image2), img)} alt="" loading="lazy" />}
+              <img {...imgProps(safeUrl(p.image), img)} alt={`${p.name}, ${p.material}`} loading="lazy" />
+              {p.image2 && <img {...imgProps(safeUrl(p.image2), img)} alt={`${p.name}, góc khác`} loading="lazy" />}
             </span>
             <h3>{p.name}</h3>
             <p>{p.material}</p>

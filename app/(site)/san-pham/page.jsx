@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Background from "@/components/site/Background";
 import ProductGrid from "@/components/site/ProductGrid";
 import { getContent } from "@/lib/api";
@@ -19,6 +20,10 @@ export default async function ProductsPage() {
       <Background pagename="Sản phẩm" />
       <section className="pr-intro"><h2>{c.introTitle}</h2><p>{c.introText}</p></section>
       <ProductGrid items={c.items} />
+      <section className="pr-factory">
+        <h2>Tất cả được làm tại nhà máy của chúng tôi</h2>
+        <Link className="hx-link" href="/nha-may">Xem nhà máy</Link>
+      </section>
     </div>
   );
 }

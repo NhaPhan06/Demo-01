@@ -8,10 +8,9 @@ h1, h2, h3, h4, .section-title h1.h3 { font-family: var(--serif), serif !importa
 
 .section-title :is(h1, .h1, .h2, .h3) { color: var(--ink) !important; }
 body .contact .content-wrapper { background: var(--stone); }
+/* the legacy reset gives every <dialog> display:block, which left closed ones lying over the page */
+dialog:not([open]) { display: none; }
 body .floating-icons { left: auto; right: 12px; bottom: 90px; flex-direction: column; }
-.project-list { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; max-width: 1400px; margin-inline: auto; }
-.project-list > * { width: 100%; margin: 0; }
-.project-list img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* Page change: the old page fades into a neutral sheet, then the new one rises. The group holds its old
    scroll position (step-end) until the old page is gone, otherwise it visibly jumps to the top. */

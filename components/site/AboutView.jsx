@@ -26,16 +26,16 @@ function Collage({ big, small }) {
 function Values({ items }) {
   const [active, setActive] = useState(0);
   return (
-    <ol className="ab-values">
+    <ul className="ab-values">
       {items.map((v, i) => (
         <li key={i} className={i === active ? "on" : ""} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}>
           <h3>
-            <button type="button" aria-expanded={i === active} onClick={() => setActive(i)}><small>{two(i + 1)}</small>{v.title}</button>
+            <button type="button" aria-expanded={i === active} onClick={() => setActive(i)}><small>{two(i + 1)}</small> {v.title}</button>
           </h3>
           <div><p>{v.text}</p></div>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 

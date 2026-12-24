@@ -3,7 +3,7 @@ import { useState } from "react";
 import { mailReady, sendMail } from "@/lib/sendMail";
 
 // Native <dialog>: focus trap, Esc and backdrop come with the platform.
-export default function QuoteDrawer({ ref, product, choice, topic, phone }) {
+export default function QuoteDrawer({ ref, product, choice, topic, phone, onClose }) {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -25,8 +25,8 @@ export default function QuoteDrawer({ ref, product, choice, topic, phone }) {
   };
 
   return (
-    <dialog ref={ref} className="pr-drawer" aria-labelledby="quote-title" data-lenis-prevent onClose={() => setStatus("")} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
-      <form onSubmit={submit}>
+    <dialog ref={ref} className="pr-drawer" aria-labelledby="quote-title" data-lenis-prevent onClose={() => { setStatus(""); onClose(); }} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+      {topic && <form onSubmit={submit}>
         <button type="button" className="pr-close" aria-label="Đóng" onClick={(e) => e.currentTarget.closest("dialog").close()}>×</button>
         <h2 id="quote-title">{topic}</h2>
         <p>{product}<br />{choice}</p>
@@ -36,7 +36,7 @@ export default function QuoteDrawer({ ref, product, choice, topic, phone }) {
         <label>Ghi chú<textarea name="note" rows={3} maxLength={1000} /></label>
         <button className="hx-btn" disabled={sending}>{sending ? "Đang gửi..." : "Gửi yêu cầu"}</button>
         <p role="status">{status}</p>
-      </form>
+      </form>}
     </dialog>
   );
 }

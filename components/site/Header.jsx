@@ -15,7 +15,7 @@ function NavItem({ href, children, onClick }) {
   );
 }
 
-const LINKS = [["/gioi-thieu", "Giới thiệu"], ["/du-an", "Dự án"], ["/san-pham", "Sản phẩm"], ["/san-xuat", "Nhà máy"], ["/tin-tuc", "Tin tức"], ["/lien-he", "Liên hệ"]];
+const LINKS = [["/gioi-thieu", "Giới thiệu"], ["/du-an", "Dự án"], ["/san-pham", "Sản phẩm"], ["/nha-may", "Nhà máy"], ["/tin-tuc", "Tin tức"], ["/lien-he", "Liên hệ"]];
 
 export default function Header({ projectLinks, site }) {
   const [isSticky, setIsSticky] = useState(false);
@@ -43,8 +43,8 @@ export default function Header({ projectLinks, site }) {
   return (
     <header className={`header ${isSticky ? "sticky-header" : ""} ${isMenuOpen ? "menu-open" : ""}`}>
       <div className="wrapper">
-        <Link href="/" aria-label="LarConcept - Trang chủ">
-          <img className="logo-nav" src="/assets/img/logo/lar-nav-color.png" alt="LarConcept" />
+        <Link href="/" aria-label="LAR Concept - Trang chủ">
+          <img className="logo-nav" src="/assets/img/logo/lar-nav-color.png" alt="LAR Concept" />
         </Link>
 
         <nav id="main-nav" className={`main-nav ${isMenuOpen ? "active" : ""}`} aria-label="Menu chính" data-lenis-prevent>
@@ -60,10 +60,10 @@ export default function Header({ projectLinks, site }) {
               </li>
             ))}
           </ul>
-          <address>
+          {isMenuOpen && <address>
             <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-            {site.offices.map((o, i) => <p key={i}><b>{o.title}</b>{o.address || "Đang cập nhật địa chỉ"}</p>)}
-          </address>
+            {site.offices.filter((o) => o.address).map((o, i) => <p key={i}><b>{o.title}</b> {o.address}</p>)}
+          </address>}
         </nav>
 
         <button

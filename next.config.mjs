@@ -45,7 +45,8 @@ const nextConfig = {
       { source: "/about", destination: "/gioi-thieu", permanent: true },
       { source: "/contact", destination: "/lien-he", permanent: true },
       { source: "/media", destination: "/tin-tuc", permanent: true },
-      { source: "/production", destination: "/san-xuat", permanent: true },
+      { source: "/production", destination: "/nha-may", permanent: true },
+      { source: "/san-xuat", destination: "/nha-may", permanent: true },
       { source: "/design", destination: "/thiet-ke", permanent: true },
       { source: "/construction", destination: "/thi-cong", permanent: true },
     ];

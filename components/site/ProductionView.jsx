@@ -17,7 +17,7 @@ function Steps({ steps }) {
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(steps.length - 1, Math.floor(v * steps.length))));
   return (
     <section className="pd-steps">
-      <ol ref={ref}>
+      <ul ref={ref}>
         {steps.map((s, i) => (
           <li key={i} className={i === active ? "on" : ""}>
             <small>{two(i + 1)}</small>
@@ -25,7 +25,7 @@ function Steps({ steps }) {
             <p>{s.desc}</p>
           </li>
         ))}
-      </ol>
+      </ul>
       <div className="pd-stage" aria-hidden="true">
         {steps.map((s, i) => (
           <img key={i} {...imgProps(safeUrl(s.image), { width: 1200, sizes: "(max-width: 800px) 100vw, 50vw" })} alt="" className={i === active ? "on" : ""} loading="lazy" />

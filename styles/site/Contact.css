@@ -33,7 +33,6 @@
         font-size: 14px;
         font-weight: 600;
         margin-bottom: 10px;
-        text-transform: uppercase;
     }
 
     .form-group input,
@@ -98,4 +97,15 @@
     label {
         color: #010101;
     }
+}
+/* This page already lists the contact details, so the footer does not repeat them (social links stay). */
+body:has(main .contact-from-section) .site-footer-info:not(:has([target])),
+body:has(main .contact-from-section) .site-footer-info > :is(div:first-child, address, iframe) { display: none; }
+
+.contact .form-group :is(input, textarea) { border: 1px solid #a8a298; background: var(--ivory); font-size: 16px; }
+.contact .form-group :is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.contact .form-group :is(input, textarea)::placeholder { color: var(--muted); }
+@media (max-width: 700px) {
+  .contact .form-row { flex-direction: column; }
+  body .contact .content-wrapper { padding: 28px 12px; }
 }

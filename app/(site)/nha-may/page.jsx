@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return pageMetadata({
     title: "Nhà máy nội thất",
     description: production.seoDescription || `Quy trình sản xuất và sản phẩm nội thất của ${site.companyName}.`,
-    path: "/san-xuat",
+    path: "/nha-may",
     image: production.materials[0]?.image,
   });
 }

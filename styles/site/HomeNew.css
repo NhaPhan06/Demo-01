@@ -12,8 +12,8 @@
 
 /* Lines rising from an invisible edge; the padding keeps Vietnamese accents out of the clip */
 .hx-lines > span { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.14em 0.04em 0.16em; margin: -0.14em -0.04em -0.16em; }
-.hx-lines i { display: inline-block; font-style: normal; transform: translateY(125%); transition: transform 1s var(--ease); }
-.hx-lines.on i { transform: none; }
+.hx-lines > span > span { display: inline-block; font-style: normal; transform: translateY(125%); transition: transform 1s var(--ease); }
+.hx-lines.on > span > span { transform: none; }
 
 /* Hero */
 .hx-hero { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: var(--ink); }
@@ -24,12 +24,11 @@
 .hx-hero-text { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 15vh; color: #f3efe8; }
 .hx-hero-text h1 { color: #fff; font-size: clamp(44px, 5.8vw, 80px); max-width: 15ch; }
 .hx-hero-text p { font-size: 19px; margin: 18px 0 30px; }
-.hx .hx-count { position: absolute; z-index: 1; right: var(--pad); bottom: 34px; color: #fff; font-variant-numeric: tabular-nums; }
+.hx-count { border: 0; background: none; padding: 8px 0; font-size: 16px; position: absolute; z-index: 1; right: var(--pad); bottom: 34px; color: #fff; font-variant-numeric: tabular-nums; }
 .hx-down { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #fff !important; font-size: 14px; }
 .hx-down i { display: block; width: 1px; height: 74px; background: #ffffff59; position: relative; overflow: hidden; }
 .hx-down i::after { content: ""; position: absolute; inset: 0; background: #fff; animation: hx-drop 2.2s var(--ease) infinite; }
 @keyframes hx-drop { from { transform: translateY(-100%); } 60%, to { transform: translateY(100%); } }
-.hx-pause { position: absolute; z-index: 1; left: var(--pad); bottom: 28px; background: none; border: 0; padding: 8px 0; color: #ffffffd9; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
 
 /* About + numbers */
 .hx-about { padding: clamp(80px, 11vw, 170px) var(--pad); display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px clamp(40px, 7vw, 130px); align-items: end; scroll-margin-top: 40px; }
@@ -41,18 +40,18 @@
 .hx-about-note { grid-column: 1 / -1; }
 
 /* Services: five full-width rows over one picture */
-.hx-services { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--ink); }
-.hx-services-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.7s ease, transform 1.6s var(--ease); }
-.hx-services-bg.on { opacity: 1; transform: none; }
-.hx-services::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0e0c0bd9, #0e0c0b8c 50%, #0e0c0b40); pointer-events: none; }
-.hx-services ul { position: relative; z-index: 1; width: 100%; list-style: none; margin: 0; padding: 0; }
+.hx-services { position: relative; isolation: isolate; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--ink); }
+.hx-services::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0e0c0bd9, #0e0c0b8c 50%, #0e0c0b40); pointer-events: none; }
+.hx-services ul { width: 100%; list-style: none; margin: 0; padding: 0; }
 .hx-services li + li { border-top: 1px solid #ffffff38; }
 .hx-services li a { display: flex; align-items: baseline; gap: 36px; padding: 2.4vh var(--pad); color: #ffffffb3; font: 500 clamp(40px, 5vw, 80px) / 1.15 var(--serif), serif; letter-spacing: -0.02em; transition: color 0.4s; }
 .hx-services li a > * { transition: transform 0.7s var(--ease); }
+/* the pictures fill the section (nothing between is positioned) and sit behind text and rules */
+.hx-services li img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 0.7s ease, transform 1.6s var(--ease); }
+.hx-services li.on img { opacity: 1; transform: none; }
 .hx-services li small { font: 400 15px/1 var(--sans), sans-serif; letter-spacing: 0; }
 .hx-services li.on a { color: #fff; }
 .hx-services li.on a span { transform: translateX(16px); }
-.hx-services li img { display: none; }
 
 /* Projects: tall picture on the left, wide one set lower on the right */
 .hx-projects, .hx-section { padding: clamp(80px, 10vw, 160px) var(--pad); scroll-margin-top: 20px; }
@@ -95,9 +94,9 @@
 .hx-process-media { position: relative; height: 52vh; min-height: 260px; margin: 48px 0; overflow: hidden; }
 .hx-process-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
 .hx-process-media img.on { opacity: 1; }
-.hx-process ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 32px; }
-.hx-process ol::before, .hx-process ol::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--line); }
-.hx-process ol::after { background: var(--accent); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform 0.7s var(--ease); }
+.hx-process ul { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 32px; }
+.hx-process ul::before, .hx-process ul::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--line); }
+.hx-process ul::after { background: var(--accent); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform 0.7s var(--ease); }
 .hx-process li { padding-top: 26px; color: var(--muted); }
 .hx-process li button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0 0 10px; font-size: 19px; font-weight: 600; color: inherit; transition: color 0.3s; }
 .hx-process li b { display: block; margin-bottom: 8px; font: 500 40px / 1 var(--serif), serif; font-variant-numeric: lining-nums; }
@@ -109,8 +108,7 @@
 .hx-quotes blockquote { font: 500 26px / 1.4 var(--serif), serif; color: var(--ink); margin: 0 0 16px; }
 .hx-partners { display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: center; margin-top: 48px; }
 .hx-partners img { height: 72px; width: auto; }
-.hx-news h2 { margin-bottom: 24px; }
-.hx-news .container { max-width: none; padding: 0; }
+.hx-news h2 { margin-bottom: 40px; }
 
 /* Pointer ring */
 .view-cursor { position: fixed; z-index: 1500; left: -46px; top: -46px; width: 92px; height: 92px; pointer-events: none; }
@@ -126,20 +124,19 @@
   .hx-about dl div { padding: 20px 0 20px 20px; }
   .hx-about dl div:nth-child(odd) { border-left: 0; padding-left: 0; }
   .hx-services { min-height: 0; }
-  .hx-services::after, .hx-services-bg { display: none; }
+  .hx-services::after { display: none; }
   .hx-services li a { position: relative; align-items: flex-end; gap: 14px; height: 150px; padding: 18px var(--pad); color: #fff; font-size: 38px; overflow: hidden; }
   .hx-services li.on a span { transform: none; }
-  .hx-services li img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
+  .hx-services li img, .hx-services li.on img { z-index: auto; opacity: 1; transform: none; filter: brightness(0.55); }
   .hx-services li :is(span, small) { position: relative; }
   .hx-services li small { padding-bottom: 12px; }
   .hx-grid { grid-template-columns: 1fr; margin-top: 36px; }
   .hx-project:nth-child(n) { margin-top: 0; }
-  .hx-process ol { grid-template-columns: 1fr; gap: 30px; padding-left: 28px; }
-  .hx-process ol::before, .hx-process ol::after { width: 2px; height: 100%; }
-  .hx-process ol::after { transform: scaleY(var(--p)); }
+  .hx-process ul { grid-template-columns: 1fr; gap: 30px; padding-left: 28px; }
+  .hx-process ul::before, .hx-process ul::after { width: 2px; height: 100%; }
+  .hx-process ul::after { transform: scaleY(var(--p)); }
   .hx-process li { padding-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-pause { display: none; }
   .hx *, .hx *::after { animation: none !important; transition: none !important; }
 }
