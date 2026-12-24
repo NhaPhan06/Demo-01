@@ -26,6 +26,12 @@ export default function ContactView({ site, content }) {
                   <p style={{ whiteSpace: "pre-line" }}>{site.hours}</p>
                 </div>
                 )}
+                {site.serviceArea && (
+                <div className="contact-form-box">
+                  <h4><i className="fas fa-map-marker-alt" aria-hidden="true"></i> Khu vực hoạt động</h4>
+                  <p>{site.serviceArea}</p>
+                </div>
+                )}
                 <div className="contact-form-box">
                   <h4><i className="fas fa-address-book" aria-hidden="true"></i> Liên hệ</h4>
                   <p>
